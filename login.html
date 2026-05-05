@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Login</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="dark.css">
+
+<link rel="stylesheet" href="responsive.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Login / Logout Page</h1>
+
+</header>
+
+<section class="login-container">
+
+<form id="loginForm">
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button type="submit">Login</button>
+
+</form>
+
+<h2 id="welcomeMessage"></h2>
+
+<button onclick="logout()" class="logout-btn">
+
+Logout
+
+</button>
+
+</section>
+
+<script>
+
+const loginForm = document.getElementById("loginForm");
+
+const welcomeMessage = document.getElementById("welcomeMessage");
+
+function checkUser(){
+
+let savedUser = localStorage.getItem("savedUser");
+
+if(savedUser){
+
+welcomeMessage.innerHTML = "Welcome " + savedUser;
+
+}
+
+}
+
+checkUser();
+
+loginForm.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let username = document.getElementById("username").value;
+
+let password = document.getElementById("password").value;
+
+if(username.length < 3){
+
+alert("Username too short");
+
+return;
+
+}
+
+if(password.length < 6){
+
+alert("Password must be at least 6 characters");
+
+return;
+
+}
+
+localStorage.setItem("savedUser", username);
+
+welcomeMessage.innerHTML = "Welcome " + username;
+
+alert("Login Successful");
+
+});
+
+function logout(){
+
+localStorage.removeItem("savedUser");
+
+welcomeMessage.innerHTML = "";
+
+alert("Logged Out");
+
+}
+
+</script>
+
+<script src="main.js"></script>
+<script src="theme.js"></script>
+<script src="storage.js"></script>
+
+</body>
+
+</html>
